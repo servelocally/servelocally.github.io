@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "receiver": "node scripts/local-contact-receiver.mjs"
+    "receiver": "node scripts/local-contact-receiver.mjs",
+    "gsc:sync": "node scripts/gsc-sync.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -27,6 +28,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
+    "googleapis": "^191.0.0",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3"
