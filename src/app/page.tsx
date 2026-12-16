@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import {
   Download,
@@ -32,11 +33,14 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FAQS } from "@/data/faqs";
 import { FaqStructuredData } from "@/components/StructuredData";
 
-export const metadata = {
+export const metadata: Metadata = {
   title:
     "Serve Locally — Fast, Lightweight Local PHP & MySQL Server for Windows | Modern XAMPP Alternative",
   description:
-    "Download Serve Locally: the fast, ultra-lightweight local web development environment for Windows 11 & 10. Runs Nginx, multi-version PHP (8.1-8.4), MariaDB, and Mailpit under 25 MB RAM with zero zombie processes.",
+    "Download Serve Locally: the fast, ultra-lightweight local web development environment for Windows 11 & 10. Runs Nginx 1.26, multi-version PHP (8.1-8.4), MariaDB 10.11, and Mailpit under 25 MB RAM with zero zombie processes.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function HomePage() {

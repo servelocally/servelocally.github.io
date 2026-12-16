@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
 import {
+  OrganizationStructuredData,
   WebsiteStructuredData,
   SoftwareStructuredData,
   BreadcrumbStructuredData,
@@ -66,9 +67,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Khushwinder", url: "https://khushwinder-dev.github.io" }],
   creator: "Khushwinder",
   publisher: "Khushwinder",
-  alternates: {
-    canonical: "/",
-  },
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -155,6 +153,7 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
+        <OrganizationStructuredData />
         <WebsiteStructuredData />
         <SoftwareStructuredData />
         <BreadcrumbStructuredData />

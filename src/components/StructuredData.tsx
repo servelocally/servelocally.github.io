@@ -1,5 +1,35 @@
 import React from "react";
 
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://servelocally.github.io").replace(/\/+$/, "");
+const AUTHOR_URL = process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://khushwinder-dev.github.io";
+const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/Khushwinder-Dev";
+const LINKEDIN_URL = process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/khushwinder-dev";
+
+export function OrganizationStructuredData() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    "name": "Serve Locally",
+    "alternateName": "ServeLocally",
+    "url": SITE_URL,
+    "logo": `${SITE_URL}/images/logo.png`,
+    "founder": {
+      "@type": "Person",
+      "name": "Khushwinder",
+      "url": AUTHOR_URL,
+    },
+    "sameAs": [GITHUB_URL, LINKEDIN_URL, AUTHOR_URL],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export function SoftwareStructuredData() {
   const schema = {
     "@context": "https://schema.org",
@@ -15,11 +45,11 @@ export function SoftwareStructuredData() {
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "softwareVersion": "1.0.0",
     "fileSize": "75.5 MB",
-    "downloadUrl": "https://servelocally.github.io/downloads/ServeLocally-Setup.exe",
-    "installUrl": "https://servelocally.github.io/downloads/ServeLocally-Setup.exe",
-    "screenshot": "https://servelocally.github.io/images/servelocally-app-ui.png",
-    "thumbnailUrl": "https://servelocally.github.io/images/logo.png",
-    "image": "https://servelocally.github.io/images/og-image.png",
+    "downloadUrl": `${SITE_URL}/downloads/ServeLocally-Setup.exe`,
+    "installUrl": `${SITE_URL}/downloads/ServeLocally-Setup.exe`,
+    "screenshot": `${SITE_URL}/images/servelocally-app-ui.png`,
+    "thumbnailUrl": `${SITE_URL}/images/logo.png`,
+    "image": `${SITE_URL}/images/og-image.png`,
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -40,11 +70,8 @@ export function SoftwareStructuredData() {
     "author": {
       "@type": "Person",
       "name": "Khushwinder",
-      "url": "https://khushwinder-dev.github.io",
-      "sameAs": [
-        "https://www.linkedin.com/in/khushwinder-dev",
-        "https://github.com/Khushwinder-Dev"
-      ]
+      "url": AUTHOR_URL,
+      "sameAs": [LINKEDIN_URL, GITHUB_URL]
     },
     "requirements": "Windows 10 64-bit (Build 1809+) or Windows 11 64-bit, Microsoft Edge WebView2",
     "featureList": [
@@ -73,19 +100,15 @@ export function WebsiteStructuredData() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     "name": "Serve Locally",
     "alternateName": "ServeLocally",
-    "url": "https://servelocally.github.io",
+    "url": SITE_URL,
+    "inLanguage": "en-US",
     "description":
       "Fast, lightweight local development server for Windows — Modern XAMPP & Laragon alternative with Nginx, PHP, MariaDB, and Mailpit.",
     "publisher": {
-      "@type": "Person",
-      "name": "Khushwinder",
-      "url": "https://khushwinder-dev.github.io",
-      "sameAs": [
-        "https://www.linkedin.com/in/khushwinder-dev",
-        "https://github.com/Khushwinder-Dev"
-      ]
+      "@id": `${SITE_URL}/#organization`
     }
   };
 
@@ -106,13 +129,13 @@ export function BreadcrumbStructuredData() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://servelocally.github.io/"
+        "item": `${SITE_URL}/`
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Download Serve Locally for Windows",
-        "item": "https://servelocally.github.io/#download"
+        "item": `${SITE_URL}/#download`
       }
     ]
   };
