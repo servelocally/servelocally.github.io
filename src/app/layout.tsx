@@ -122,6 +122,9 @@ export const metadata: Metadata = {
     },
   },
   category: "technology",
+  verification: {
+    google: "ub2xfW9R64KER46T8abX7Nrw8Fz4HG1QTERup4Rv0uA",
+  },
   other: {
     "google-adsense-account": "ca-pub-9193773194117466",
   },
